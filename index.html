@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cinderella Ashraf Portfolio</title>
+<meta name="description" content="Data analyst portfolio: the tools Cinderella Ashraf built to find profit, catch fraud and track performance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an analyst's case file — a quiet header, three deep case studies with a small illustrative chart each, then a tight grid of the other tools. */
+:root{
+  --bg:#f5f7f8; --surface:#ffffff; --ink:#142230; --muted:#5a6976; --line:#dbe2e7;
+  --accent:#0d6f73; --accent-soft:#e0f0f0; --flag:#b4541a; --flag-soft:#fbeadf;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f171e; --surface:#16212b; --ink:#e6edf1; --muted:#9aabb8; --line:#26343f;
+  --accent:#4fc1c0; --accent-soft:#163236; --flag:#f08a4b; --flag-soft:#3a2418; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171e; --surface:#16212b; --ink:#e6edf1; --muted:#9aabb8; --line:#26343f;
+  --accent:#4fc1c0; --accent-soft:#163236; --flag:#f08a4b; --flag-soft:#3a2418; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:1040px;margin:0 auto;padding-block:56px 72px;display:grid;gap:72px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* header */
+header{display:grid;gap:20px}
+header h1{font-size:clamp(36px,6vw,60px);font-weight:700;letter-spacing:-.02em}
+.role{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:40ch}
+.role strong{color:var(--ink);font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:8px;border-top:1px solid var(--line);font-family:var(--mono);font-size:13px;color:var(--muted)}
+.facts b{color:var(--ink);font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn:hover{border-color:var(--accent)}
+
+/* section heads */
+.sec-head{display:grid;gap:8px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(26px,3.6vw,34px);font-weight:700}
+.sec-head p{color:var(--muted);max-width:62ch}
+
+/* case studies */
+.cases{display:grid;gap:28px}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:28px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px}
+.case-text{display:grid;gap:18px;min-width:0;align-content:start}
+.case h3{font-size:24px;font-weight:700}
+.case dl{margin:0;display:grid;gap:14px}
+.case dt{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.case dd{margin:0;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:12px;padding:3px 8px;border-radius:4px;background:var(--accent-soft);color:var(--ink)}
+.figure{min-width:0;display:grid;gap:8px;align-content:start;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px}
+.figure svg{width:100%;height:auto;display:block}
+.figure .note{font-size:12px;color:var(--muted)}
+.result{border-left:3px solid var(--flag);padding-left:12px}
+.result dt{color:var(--flag)}
+
+/* tool grid */
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+@media (min-width:1000px){.tool.wide{grid-column:span 2}}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:8px;align-content:start}
+.tool h3{font-size:19px;font-weight:700}
+.tool p{color:var(--muted);font-size:15px}
+.tool .chips{margin-top:4px}
+
+/* principles */
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}
+.principle{display:grid;gap:8px;border-top:2px solid var(--ink);padding-top:14px}
+.principle h3{font-size:19px;font-weight:700}
+.principle p{color:var(--muted);font-size:15px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px}
+.skill-row{display:grid;gap:6px}
+.skill-row p{font-size:15px}
+
+footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:14px;display:grid;gap:6px}
+
+@media (max-width:760px){
+  .wrap{padding-block:36px 56px;gap:56px}
+  .case{grid-template-columns:minmax(0,1fr);padding:20px;gap:22px}
+}
+@media (prefers-reduced-motion:no-preference){.btn{transition:border-color .15s}}
+</style>
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+
+
+<div class="wrap">
+
+<header>
+  <span class="label">Data Analyst · Portfolio</span>
+  <h1>Cinderella Ashraf Ibrahim</h1>
+  <p class="role">I build the tools that show a business <strong>where it makes money, where it loses it, and where someone is cheating it.</strong></p>
+  <div class="facts">
+    <span><b>3+ years</b> at ArabyAds</span>
+    <span><b>10</b> internal tools built</span>
+    <span><b>1</b> real fraud case caught</span>
+    <span>Cairo, Egypt</span>
+  </div>
+  <div class="links">
+    <a class="btn primary" href="https://www.linkedin.com/in/cinderella-ashraf-0ab599319" target="_blank" rel="noopener">LinkedIn profile</a>
+  </div>
+</header>
+
+<section aria-labelledby="cases-h">
+  <div class="sec-head">
+    <span class="label">Case studies</span>
+    <h2 id="cases-h">Three tools, from problem to result</h2>
+    <p>ArabyAds runs affiliate and influencer campaigns for brands across the region. Clients report sales through coupon codes, and the company pays partners from those numbers. That money flow is where these tools work. Charts here are illustrations with sample shapes, not company data.</p>
+  </div>
+
+  <div class="cases">
+
+    <article class="case">
+      <div class="case-text">
+        <h3>Fraud &amp; Anomaly Check</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>Money can leak in two ways. A client can cut sales from the report it sends, and we work blind on what they show us. Inside the company, sales can be moved between partner codes, or numbers can be uploaded high to hit a target and edited later.</dd></div>
+          <div><dt>What I built</dt><dd>A check that runs on every monthly upload. It starts with SQL rules (copied past reports, missing days, strong codes with zero sales, sale amounts that don't match the brand's real prices), then compares each partner and code with its own z-score baseline.</dd></div>
+          <div class="result"><dt>Result</dt><dd>It uncovered a real financial fraud case. Flags now go to account managers by email automatically, where manual review used to take days.</dd></div>
+        </dl>
+        <div class="chips"><span class="chip">BigQuery SQL</span><span class="chip">z-score</span><span class="chip">Apps Script</span><span class="chip">automated alerts</span></div>
+      </div>
+      <figure class="figure" aria-label="Illustration: daily sales for one code with a normal band; one day falls far outside the band and is flagged">
+        <span class="label">Illustration · one code, daily sales</span>
+        <svg viewBox="0 0 320 190" role="img">
+          <rect x="34" y="40" width="276" height="62" style="fill:var(--accent-soft)"/>
+          <line x1="34" y1="71" x2="310" y2="71" stroke-dasharray="3 4" stroke-width="1" style="stroke:var(--accent)"/>
+          <line x1="34" y1="160" x2="310" y2="160" stroke-width="1" style="stroke:var(--line)"/>
+          <polyline fill="none" stroke-width="2" stroke-linejoin="round"
+            points="40,74 60,66 80,80 100,70 120,62 140,77 160,69 180,73 200,64 220,150 240,72 260,67 280,78 300,70" style="stroke:var(--ink)"/>
+          <circle cx="220" cy="150" r="6" style="fill:var(--flag)"/>
+          <text x="212" y="154" text-anchor="end" font-size="11" style="font-family:var(--mono);fill:var(--flag)">z = −4.1 · flagged</text>
+          <text x="36" y="34" font-size="10" style="font-family:var(--mono);fill:var(--muted)">normal range (±2σ)</text>
+          <text x="36" y="178" font-size="10" style="font-family:var(--mono);fill:var(--muted)">day 1</text>
+          <text x="282" y="178" font-size="10" style="font-family:var(--mono);fill:var(--muted)">day 14</text>
+        </svg>
+        <span class="note">Each code is judged against its own history, so a small partner's drop is caught as well as a big one's.</span>
+      </figure>
+    </article>
+
+    <article class="case">
+      <div class="case-text">
+        <h3>Cancellation Explorer</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>Partners are paid on net sales, after cancellations, and final numbers arrive months later. A campaign's overall cancellation rate can look fine while one partner, code or country is cancelling far more than it should.</dd></div>
+          <div><dt>What I built</dt><dd>A tool that sets an acceptable cancellation rate per category instead of one number for everything, then ranks partners, codes, business units and countries by their excess cancellations: how much more they cancel than expected.</dd></div>
+          <div class="result"><dt>Result</dt><dd>Teams see the exact source of lost net revenue and commission, not just a high average. The same category map is reused across the other margin tools.</dd></div>
+        </dl>
+        <div class="chips"><span class="chip">BigQuery SQL</span><span class="chip">gross vs net</span><span class="chip">category benchmarks</span><span class="chip">HTML tool</span></div>
+      </div>
+      <figure class="figure" aria-label="Illustration: excess cancellations ranked by partner; the top partner drives most of the excess">
+        <span class="label">Illustration · excess cancellations by partner</span>
+        <svg viewBox="0 0 320 190" role="img">
+          <g font-size="11" style="font-family:var(--mono);fill:var(--muted)">
+            <text x="0" y="36">Partner A</text><text x="0" y="70">Partner B</text><text x="0" y="104">Partner C</text><text x="0" y="138">Partner D</text><text x="0" y="172">Partner E</text>
+          </g>
+          <rect x="78" y="24" width="200" height="16" style="fill:var(--flag)"/>
+          <rect x="78" y="58" width="84" height="16" style="fill:var(--accent)"/>
+          <rect x="78" y="92" width="52" height="16" style="fill:var(--accent)"/>
+          <rect x="78" y="126" width="26" height="16" style="fill:var(--accent)"/>
+          <rect x="78" y="160" width="12" height="16" style="fill:var(--accent)"/>
+          <g font-size="11" style="font-family:var(--mono);fill:var(--ink)">
+            <text x="284" y="36">48%</text><text x="168" y="70">20%</text><text x="136" y="104">12%</text><text x="110" y="138">6%</text><text x="96" y="172">3%</text>
+          </g>
+        </svg>
+        <span class="note">Share of the campaign's excess cancellations. One partner can hide inside a healthy average.</span>
+      </figure>
+    </article>
+
+    <article class="case">
+      <div class="case-text">
+        <h3>Performance Dashboard</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>Account managers need to know during the month, not after it, whether each campaign will hit its revenue target and which partners have gone quiet.</dd></div>
+          <div><dt>What I built</dt><dd>A dashboard with three linked views: an executive summary (revenue, profit, margin, run-rate), a monthly campaign tracker with month-over-month change and rank, and a daily view of active versus silent partners. A single Apps Script refreshes the data every two hours.</dd></div>
+          <div class="result"><dt>Result</dt><dd>Teams react inside the month: the run-rate projects each campaign's month-end, silent partners are listed instead of dropped, and below-average days are marked on the trend.</dd></div>
+        </dl>
+        <div class="chips"><span class="chip">Looker Studio</span><span class="chip">Google Sheets</span><span class="chip">Apps Script</span><span class="chip">run-rate</span></div>
+      </div>
+      <figure class="figure" aria-label="Illustration: month-to-date revenue with a run-rate projection that ends below the target line">
+        <span class="label">Illustration · month-to-date vs target</span>
+        <svg viewBox="0 0 320 190" role="img">
+          <line x1="30" y1="160" x2="310" y2="160" stroke-width="1" style="stroke:var(--line)"/>
+          <line x1="30" y1="40" x2="310" y2="40" stroke-dasharray="5 4" stroke-width="1" style="stroke:var(--ink)"/>
+          <text x="232" y="32" font-size="11" style="font-family:var(--mono);fill:var(--ink)">target</text>
+          <polyline fill="none" stroke-width="2.5" stroke-linejoin="round" points="30,160 60,150 90,141 120,128 150,121 180,112" style="stroke:var(--accent)"/>
+          <line x1="180" y1="112" x2="310" y2="64" stroke-width="2" stroke-dasharray="2 5" style="stroke:var(--accent)"/>
+          <circle cx="180" cy="112" r="4.5" style="fill:var(--accent)"/>
+          <circle cx="310" cy="64" r="5" style="fill:var(--flag)"/>
+          <text x="310" y="140" text-anchor="end" font-size="11" style="font-family:var(--mono);fill:var(--flag)">run-rate: 82% of target</text>
+          <text x="150" y="178" font-size="10" style="font-family:var(--mono);fill:var(--muted)">today</text>
+          <text x="310" y="178" text-anchor="end" font-size="10" style="font-family:var(--mono);fill:var(--muted)">month end</text>
+        </svg>
+        <span class="note">The gap is visible with two weeks still left to close it.</span>
+      </figure>
+    </article>
+
+  </div>
+</section>
+
+<section aria-labelledby="tools-h">
+  <div class="sec-head">
+    <span class="label">More tools</span>
+    <h2 id="tools-h">Built to protect margin</h2>
+    <p>Each one answers a question account managers, finance or leadership ask often enough that it deserved a tool.</p>
+  </div>
+  <div class="tools">
+    <div class="tool wide"><h3>GP% Dashboard</h3><p>Live margin by business unit and segment, with gross profit recalculated as numbers change, so leaks are caught before the month closes. I also fixed the company-wide GP% formula behind it.</p><div class="chips"><span class="chip">BigQuery</span><span class="chip">KPI design</span></div></div>
+    <div class="tool"><h3>Deal Compass</h3><p>Shows the expected margin of a client deal before it is signed, built from four BigQuery queries (sales, rates, payouts and combinations), so account managers negotiate better rates.</p><div class="chips"><span class="chip">BigQuery</span><span class="chip">Apps Script</span></div></div>
+    <div class="tool"><h3>Deal Simulator</h3><p>Tests deal terms and partner bonuses before a negotiation, so bonuses are offered only where they pay back in profit.</p><div class="chips"><span class="chip">scenario modeling</span></div></div>
+    <div class="tool"><h3>Rate Recommender</h3><p>Suggests client commission rates that keep every deal above a minimum margin.</p><div class="chips"><span class="chip">pricing</span><span class="chip">SQL</span></div></div>
+    <div class="tool"><h3>Partner Bench</h3><p>Helps pick influencers from past results and a fair price for their category, cutting overpayment and wasted spend.</p><div class="chips"><span class="chip">benchmarking</span></div></div>
+    <div class="tool"><h3>Payout Calculator</h3><p>Sets each partner's target from the margin goal, so partner payouts grow only when profit grows.</p><div class="chips"><span class="chip">incentive design</span></div></div>
+    <div class="tool"><h3>Payout Automation</h3><p>Replaces manual payout preparation with a script that pulls from BigQuery, saving team hours and reducing costly payment errors.</p><div class="chips"><span class="chip">Apps Script</span><span class="chip">BigQuery</span></div></div>
+  </div>
+</section>
+
+<section aria-labelledby="how-h">
+  <div class="sec-head">
+    <span class="label">How I work</span>
+    <h2 id="how-h">Three habits</h2>
+  </div>
+  <div class="principles">
+    <div class="principle"><h3>Past the report</h3><p>A report says what happened. I keep going until I know why it happened and where the company can make more profit, then I build the tool so the answer is there every month.</p></div>
+    <div class="principle"><h3>Statistics, not gut feeling</h3><p>I study how to think about data, so conclusions rest on statistics and math: baselines, A/B testing, regression and causal inference, not only on experience.</p></div>
+    <div class="principle"><h3>AI as a starting point</h3><p>I use AI every day but never take its ideas as they are. I shape them to the business and add what it missed, because human sense of the business makes the difference.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="skills-h">
+  <div class="sec-head">
+    <span class="label">Skills</span>
+    <h2 id="skills-h">Tools and methods</h2>
+  </div>
+  <div class="skills">
+    <div class="skill-row"><span class="label">Data</span><p>Advanced SQL (BigQuery, Snowflake), Python (pandas, Jupyter), Google Apps Script, REST APIs, data modeling, ETL automation</p></div>
+    <div class="skill-row"><span class="label">Dashboards</span><p>Looker / Looker Studio, Power BI, Tableau, Excel, Google Sheets</p></div>
+    <div class="skill-row"><span class="label">Statistics</span><p>A/B testing, regression, anomaly detection, causal inference (learning: difference-in-differences, instrumental variables)</p></div>
+    <div class="skill-row"><span class="label">Certified &amp; educated</span><p>Google Analytics 4 and Google Tag Manager certified · B.Sc. Computer Science, Suez Canal University · ITI Data Analysis diploma</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>All tools shown are internal to ArabyAds. No client names, company figures or data appear on this page; charts use sample shapes to show how each tool works.</p>
+  <p>Cinderella Ashraf Ibrahim · Cairo, Egypt</p>
+</footer>
+
+</div>
+
+</body>
+</html>
